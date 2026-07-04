@@ -114,4 +114,14 @@ describe('validateDataset', () => {
     assert.equal(result.valid, false);
     assert.deepEqual(result.errors, ['councils must be an array']);
   });
+
+  test('does not crash on non-object entries within the councils or projects arrays', () => {
+    const result = validateDataset({
+      councils: [validCouncil, null, 'not-a-council', 42],
+      projects: [validProject, null, 'not-a-project', 42],
+    });
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.filter((error) => error === 'council is not an object').length === 3);
+    assert.ok(result.errors.filter((error) => error === 'project is not an object').length === 3);
+  });
 });

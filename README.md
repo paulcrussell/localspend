@@ -43,7 +43,7 @@ Real data ingestion from council transparency reports is deliberately out of sco
 - Filter by council, category and status, all combinable.
 - A running summary of the currently visible projects: count, total budgeted spend and total actual spend.
 - Light and dark themes that follow the operating system's `prefers-color-scheme` setting, with no manual toggle needed.
-- A documented, hand-editable JSON data schema under `data/`, seeded with 8 councils and 10 example projects (see `data/SCHEMA.md`).
+- A documented, hand-editable JSON data schema under `data/`, seeded with 8 councils and 11 example projects (see `data/SCHEMA.md`).
 - No build step: plain HTML, CSS and vanilla JS ES modules, served as-is.
 
 ### Roadmap
