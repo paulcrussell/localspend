@@ -1,0 +1,31 @@
+{
+  "name": "localspend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open-source catalogue of UK local council projects and spending.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Paul Russell <paul.cr@gmail.com>",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:release": "node --test tests/release/*.test.js",
+    "test": "npm run test:unit && npm run test:release",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.6.0",
+    "globals": "^17.7.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0"
+  },
+  "lint-staged": {
+    "*.js": "eslint --fix"
+  }
+}

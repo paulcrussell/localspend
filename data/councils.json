@@ -1,0 +1,68 @@
+{
+  "councils": [
+    {
+      "id": "westminster",
+      "name": "Westminster City Council",
+      "nation": "England",
+      "region": "London",
+      "type": "London Borough",
+      "website": "https://www.westminster.gov.uk"
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester City Council",
+      "nation": "England",
+      "region": "North West",
+      "type": "Metropolitan Borough",
+      "website": "https://www.manchester.gov.uk"
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham City Council",
+      "nation": "England",
+      "region": "West Midlands",
+      "type": "Metropolitan Borough",
+      "website": "https://www.birmingham.gov.uk"
+    },
+    {
+      "id": "leeds",
+      "name": "Leeds City Council",
+      "nation": "England",
+      "region": "Yorkshire and the Humber",
+      "type": "Metropolitan Borough",
+      "website": "https://www.leeds.gov.uk"
+    },
+    {
+      "id": "edinburgh",
+      "name": "City of Edinburgh Council",
+      "nation": "Scotland",
+      "region": "Lothian",
+      "type": "Council Area",
+      "website": "https://www.edinburgh.gov.uk"
+    },
+    {
+      "id": "glasgow",
+      "name": "Glasgow City Council",
+      "nation": "Scotland",
+      "region": "Strathclyde",
+      "type": "Council Area",
+      "website": "https://www.glasgow.gov.uk"
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff Council",
+      "nation": "Wales",
+      "region": "South Wales",
+      "type": "County Council",
+      "website": "https://www.cardiff.gov.uk"
+    },
+    {
+      "id": "belfast",
+      "name": "Belfast City Council",
+      "nation": "Northern Ireland",
+      "region": "County Antrim / County Down",
+      "type": "District Council",
+      "website": "https://www.belfastcity.gov.uk"
+    }
+  ]
+}
