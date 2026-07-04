@@ -144,9 +144,11 @@ export function validateDataset({ councils, projects }) {
     errors.push(...validateCouncil(council));
   }
 
-  const councilIds = new Set(councils.map((council) => council.id));
+  const isRecord = (value) => typeof value === 'object' && value !== null;
+
+  const councilIds = new Set(councils.filter(isRecord).map((council) => council.id));
   const seenCouncilIds = new Set();
-  for (const council of councils) {
+  for (const council of councils.filter(isRecord)) {
     if (seenCouncilIds.has(council.id)) {
       errors.push(`duplicate council id "${council.id}"`);
     }
@@ -156,6 +158,9 @@ export function validateDataset({ councils, projects }) {
   const seenProjectIds = new Set();
   for (const project of projects) {
     errors.push(...validateProject(project, councilIds));
+    if (!isRecord(project)) {
+      continue;
+    }
     if (seenProjectIds.has(project.id)) {
       errors.push(`duplicate project id "${project.id}"`);
     }

@@ -15,10 +15,16 @@ const STATUS_LABELS = {
 
 /**
  * @param {string} text
- * @returns {string} `text` with `&`, `<` and `>` escaped for safe insertion into HTML
+ * @returns {string} `text` with `&`, `<`, `>`, `"` and `'` escaped, safe for insertion into
+ * HTML text content and into quoted attribute values
  */
 function escapeHtml(text) {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /**
