@@ -1,0 +1,11 @@
+# Per-repo no-mistakes overrides.
+
+# Run the deterministic npm test suite as the test-step baseline instead of
+# delegating to an agent. An agent-driven test step previously chose to run
+# `npm start`, which launches scripts/serve.js as a long-running foreground
+# server (by design, for local dev); nothing ever terminated it, so the step
+# never completed. `npm test` covers the same ground and exits on its own:
+# unit tests are pure-logic and release tests start/stop the server
+# in-process on an ephemeral port via startServer from scripts/serve.js.
+commands:
+  test: 'npm test'
