@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+  <head>
+    <meta charset="utf-8">
+    <title>localspend - UK council spending catalogue</title>
+    <meta name="description" content="A catalogue of local council projects and spending across the UK, council by council.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="https://github.com/paulcrussell/localspend" class="site-name">localspend</a>
+        <a href="https://github.com/paulcrussell/localspend">Source</a>
+      </nav>
+    </header>
+    <main>
+      <h1>localspend</h1>
+      <p>UK local council projects and spending, catalogued council by council.</p>
+
+      <p id="error-banner" class="error-banner" role="alert" hidden></p>
+
+      <section id="summary" class="summary-section" aria-label="Summary of visible projects"></section>
+
+      <section class="filter-section" aria-label="Search and filter projects">
+        <label class="filter-field">
+          <span>Search</span>
+          <input type="search" id="search-input" placeholder="Search by name, description, category or council">
+        </label>
+        <label class="filter-field">
+          <span>Council</span>
+          <select id="council-select"></select>
+        </label>
+        <label class="filter-field">
+          <span>Category</span>
+          <select id="category-select"></select>
+        </label>
+        <label class="filter-field">
+          <span>Status</span>
+          <select id="status-select">
+            <option value="all">All statuses</option>
+            <option value="planned">Planned</option>
+            <option value="in-progress">In progress</option>
+            <option value="on-hold">On hold</option>
+            <option value="complete">Complete</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="grid" class="project-grid" aria-live="polite" aria-label="Council projects"></section>
+    </main>
+    <footer>
+      <p>
+        Example data only, not sourced from real council spending records.
+        See the <a href="https://github.com/paulcrussell/localspend#readme">README</a> for the data schema and roadmap.
+      </p>
+    </footer>
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

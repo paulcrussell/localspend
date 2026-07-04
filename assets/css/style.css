@@ -1,0 +1,289 @@
+/*
+ * Visual language follows https://grid.iamkate.com/ closely: CSS custom properties for
+ * light/dark theming driven by `prefers-color-scheme`, rounded "card" sections with a
+ * coloured heading band, generous whitespace, and a light-weight system font stack rather
+ * than a component library or heavy framework.
+ */
+
+:root {
+  --rounding: 4px;
+  --accent: #2a6b4f;
+  --background: #eee;
+  --content-background: #fff;
+  --content-text: #111;
+  --muted-text: #666;
+  --heading-background: #aaa;
+  --heading-text: #fff;
+  --border: #ddd;
+  --status-planned: #667;
+  --status-in-progress: #b8710a;
+  --status-on-hold: #a83a3a;
+  --status-complete: #2a6b4f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #6fcf9e;
+    --background: #000;
+    --content-background: #1c1c1c;
+    --content-text: #eee;
+    --muted-text: #aaa;
+    --heading-background: #3a3a3a;
+    --heading-text: #eee;
+    --border: #333;
+    --status-planned: #9aa5cc;
+    --status-in-progress: #e0a030;
+    --status-on-hold: #e07a7a;
+    --status-complete: #6fcf9e;
+  }
+}
+
+* ,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(15px, calc(100vw / 90), 17px);
+  line-height: 1.5;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: max-content 1fr max-content;
+  background: var(--background);
+  color: var(--content-text);
+}
+
+header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header nav a:hover {
+  color: var(--accent);
+}
+
+.site-name {
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+main {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+main > p {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  color: var(--muted-text);
+}
+
+.error-banner {
+  padding: 0.75rem 1rem;
+  border-radius: var(--rounding);
+  background: var(--status-on-hold);
+  color: #fff;
+}
+
+section {
+  border-radius: var(--rounding);
+}
+
+.summary-section {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--content-background);
+  border-radius: var(--rounding);
+}
+
+.summary-section dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+
+.summary-section dt {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.summary-section dd {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.summary-section .unit {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.filter-section {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--content-background);
+  border-radius: var(--rounding);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.filter-field input,
+.filter-field select {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--rounding);
+  background: var(--background);
+  color: var(--content-text);
+  font: inherit;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--content-background);
+  border-radius: var(--rounding);
+  overflow: hidden;
+}
+
+.project-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--heading-background);
+  color: var(--heading-text);
+  font-size: 0.85rem;
+}
+
+.project-card__council {
+  font-weight: 400;
+}
+
+.status-pill {
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  background: rgb(255 255 255 / 25%);
+}
+
+.status-planned { color: var(--status-planned); }
+.status-in-progress { color: var(--status-in-progress); }
+.status-on-hold { color: var(--status-on-hold); }
+.status-complete { color: var(--status-complete); }
+
+.project-card__body {
+  padding: 1rem;
+  flex: 1;
+}
+
+.project-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.project-card__description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.project-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.category-tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.project-card__spend {
+  text-align: right;
+}
+
+.project-card__spend .unit {
+  color: var(--muted-text);
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted-text);
+  padding: 2rem 0;
+}
+
+footer {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+footer a {
+  color: var(--accent);
+}
