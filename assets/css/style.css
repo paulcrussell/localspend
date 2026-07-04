@@ -23,7 +23,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #6fcf9e;
+    --accent: #7fae8f;
     --background: #000;
     --content-background: #1c1c1c;
     --content-text: #eee;
@@ -47,7 +47,7 @@
 html {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   font-weight: 300;
-  font-size: clamp(15px, calc(100vw / 90), 17px);
+  font-size: clamp(17px, calc(100vw / 80), 19px);
   line-height: 1.5;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
@@ -141,8 +141,6 @@ section {
   margin: 0 0 0.25rem;
   font-size: 0.85rem;
   color: var(--muted-text);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .summary-section dd {
